@@ -4,14 +4,16 @@ This endpoint returns a list of unique bikes and their associated requested fiel
 
 **NOTE: Please remember that this endpoint requires an authorization token.**
 
+![VeoRide Bike Locations Snapshot](./images/bikes-snapshot.PNG)
+
 #### Return Fields
 
-Since it may not always make the most sense to retrieve *ALL* table columns, this API **requires** a reserved `fields` parameter where the value is a list of return columns/attributes/properties.
+Since it may not always make the most sense to retrieve _ALL_ table columns, this API **requires** a reserved `fields` parameter where the value is a list of return columns/attributes/properties.
 
 The available columns for this endpoint are:
 
 - id
-  - Database bike id.  This unique and sequential (starting from `1`) value representing the bike entry row id.
+  - Database bike id. This unique and sequential (starting from `1`) value representing the bike entry row id.
   - Type `number`
 - bikeId
   - Provider bike identification number. A new row is added when a new bike (never before seen) has been added or when the location (`lat` **OR** `lon`) of a given bike changes by any amount. Consequently, values this column are not unique.
@@ -32,10 +34,12 @@ The available columns for this endpoint are:
   - Type `number`
   - Value is `1` for `true`
   - Value is `0` for `false`
+- createdAt
+  - Describes the date timestamp the bike row was added to the database. This happens when an entirely new bike is added, or when a previously tracked bike reports an updated location.
+  - Type `string`
 - lastSeenAtPos
-  - Unix timestamp, in milliseconds describing the last time a given bike was seen at the same location (`lat` **AND** `lon`). Linger time (in milliseconds) for any given bike at a given location can be expressed as current time (minus) `lastSeenAtPos`.
-  - Type `number` for cell updates,
-  - Type `null` for new bikes or new locations
+  - Unix timestamp, in milliseconds describing the last time a given bike was seen at the same location (`lat` **AND** `lon`). Linger time (in milliseconds) for a bike at a given location can be expressed as `createdAt` (minus) `lastSeenAtPos`.
+  - Type `number`
 - linger_time_minutes
   - Alias for `lastSeenAtPos` with a transformation factor describing linger time in minutes.
   - Type `number`
@@ -56,13 +60,13 @@ Will return a collection of latest unique bikes with the row id, bike latitude a
 
 This API **requires** a format query parameter which determines the response output format. The supported output formats include:
 
-  - json
-  - geojson
-  - csv
+- json ([Output Example](./examples/data/bikes-json.json))
+- geojson ([Output Example](./examples/data/bikes-geojson.json))
+- csv ([Output Example](./examples/data/bikes-csv.csv))
 
-Example: 
+Example:
 
-`http://nodes.geoservices.tamu.edu/api/veoride/bikes/?fields=id,lat,lon,linger_time_minutes&authorization=REPLACE_WITH_AUTH_KEY&format=json`
+`http://nodes.geoservices.tamu.edu/api/veoride/bikes/?format=json&fields=lat,lon,linger_time_minutes&authorization=REPLACE_WITH_AUTH_KEY`
 
 The above will request latest unique bikes in JSON (JavaScript Object Notation) format. Replace `json` with the desired output format.
 
