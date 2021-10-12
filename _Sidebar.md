@@ -1,6 +1,6 @@
 - [Overview](./Home)
   - [Data Requests](./#data-requests)
-  - [Endpoints](./#endpoints)
+  - [Endpoints](./#api-resouces)
   - [Authorization](./#authorization)
 - [Trips](./Trips)
   - [Parameters](./Trips#parameters)

@@ -1,9 +1,13 @@
 ### Authorization
 
-All endpoints are protected to prevent unauthorized parties from making data requests. This means any endpoint must include an `authorization` token as an additional query parameter **OR** must be included in the request header.
+All endpoints are protected to prevent unauthorized parties from making data requests. This means any request to the API must include your access token in the request headers using the Bearer authentication scheme **_OR_** include the `access_token` as an additional query parameter.
 
-An example URL with the authorization parameter and token:
+An example URL with the `access_token` parameter and token:
 
-`https://nodes.geoservices.tamu.edu/api/veoride/trips/?start_time_gt=1557950046000&fields=trip_id&authorization=REPLACE_THIS_TEXT_WITH_YOUR_TOKEN`
+`https://veoride.geoservices.tamu.edu/api/vehicles?access_token=your_token_here`
 
-**NOTE:** Your issued token must not be publicly exposed or shared with unauthorized parties.
+An example using the Bearer authentication scheme using cURL:
+
+`curl --location --request GET 'https://veoride.geoservices.tamu.edu/api/vehicles?access_token=your_token_here`
+
+**NOTE:** Your issued token must not be intentionally or accidentally exposed to the public or shared with unauthorized parties.
