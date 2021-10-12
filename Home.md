@@ -13,7 +13,7 @@ The application currently only supports three (3) resources as separate endpoint
 - `status_changes`
   - Returns historical vehicle event status changes. A full list of qualifying events can be found [here](https://github.com/openmobilityfoundation/mobility-data-specification/blob/main/general-information.md#vehicle-state-events).
   - This resource can be used to infer the location of a bike through time.
-- `vehilces`
+- `vehicles`
   - Location of last reported location for all registered vehicles along with their status
 
 Each endpoint accepts specific query parameters that describe the responses' format and structure.
