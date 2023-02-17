@@ -9,11 +9,19 @@ This endpoint returns a list of status changes and status change columns matchin
 The following properties can be used in any combination to set response dataset constraints:
 
 - `event_time`
+  - Required
   - Unix timestamp in milliseconds. This will limit results to include all status changes with a event time up to and including the provided timestamp.
+- `event_time_start`
+  - Optional
+  - Unix timestamp in milliseconds. Will limit the time range to include all status changes with an event time starting with and including the provided timestamp. Prefer the inclusion of this parameter to limit the lookup and processing time.
 
-Example:
+Example with no start time:
 
-`https://veoride.geoservices.tamu.edu/api/status-changes?event_time=1539316421000`
+`https://veoride.geoservices.tamu.edu/api/status-changes?event_time=1676669527000`
+
+Example with start time:
+
+`https://veoride.geoservices.tamu.edu/api/status-changes?event_time_start=1676496727000&event_time=1676669527000`
 
 #### Return Fields
 
